@@ -16,18 +16,11 @@ export default defineConfig({
           allowConstantExport: true,
         },
       ],
-      "vite-plus/prefer-vite-plus-imports": "error",
     },
     options: {
       typeAware: true,
       typeCheck: true,
     },
-    jsPlugins: [
-      {
-        name: "vite-plus",
-        specifier: "vite-plus/oxlint-plugin",
-      },
-    ],
   },
   plugins: lazyPlugins(() => [react()]),
   server: {
