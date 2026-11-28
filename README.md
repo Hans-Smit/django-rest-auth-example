@@ -1,16 +1,20 @@
 # Django REST API with JWT Authentication
 
-A minimal Django REST Framework API with JWT-based authentication, user registration, and a per-user `notes` resource.
+A minimal Django REST Framework API with JWT-based authentication, user registration, and a per-user `notes` resource. Managed with [uv](https://docs.astral.sh/uv/).
 
 ## Setup
 
+Requires [uv](https://docs.astral.sh/uv/):
+
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python manage.py migrate
-python manage.py runserver
+uv sync
+uv run manage.py migrate
+uv run manage.py runserver
 ```
+
+`uv sync` creates a virtualenv from `uv.lock` and installs the exact locked versions. Prefer `uv run` over plain `python` so commands execute inside that environment.
+
+No uv? Any pip workflow still works via `pyproject.toml` (e.g. `pip install -e .` or `pip install django djangorestframework djangorestframework-simplejwt`).
 
 ## Endpoints
 
