@@ -1,6 +1,6 @@
 # Django REST API with JWT Authentication
 
-A minimal Django REST Framework API with JWT-based authentication, user registration, and a per-user `notes` resource. Managed with [uv](https://docs.astral.sh/uv/).
+A minimal Django REST Framework API with JWT-based authentication, user registration, and a per-user `notes` resource, with a React (Vite) frontend. Managed with [uv](https://docs.astral.sh/uv/).
 
 ## Setup
 
@@ -15,6 +15,22 @@ uv run manage.py runserver
 `uv sync` creates a virtualenv from `uv.lock` and installs the exact locked versions. Prefer `uv run` over plain `python` so commands execute inside that environment.
 
 No uv? Any pip workflow still works via `pyproject.toml` (e.g. `pip install -e .` or `pip install django djangorestframework djangorestframework-simplejwt`).
+
+## Frontend
+
+A React + Vite app lives in `frontend/` and talks to the API through a dev proxy (`/api` → `http://127.0.0.1:8000`), so no CORS setup is needed in development.
+
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:5173
+```
+
+Run the Django server in a second terminal (`uv run manage.py runserver`) and open http://localhost:5173.
+
+Features: register, login (JWT), logout with refresh-token blacklisting, and full CRUD on notes. Password reset uses `/forgot-password` to request the email and `/reset-password?uid=…&token=…` to set the new password — the emailed link points at this page via `FRONTEND_URL` in `config/settings.py`.
+
+For production, `npm run build` outputs static files to `frontend/dist/`; serve them from any static host or Django and point the API base at the backend origin.
 
 ## Endpoints
 

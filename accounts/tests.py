@@ -113,7 +113,8 @@ class PasswordResetTests(APITestCase):
         response = self.request_reset()
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(mail.outbox), 1)
-        self.assertIn("api/password-reset/confirm/?uid=", mail.outbox[0].body)
+        self.assertIn("/reset-password?uid=", mail.outbox[0].body)
+        self.assertIn("token=", mail.outbox[0].body)
 
     def test_request_unknown_email_is_generic(self):
         response = self.client.post(
