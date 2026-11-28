@@ -40,6 +40,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Lint and format check
+        run: npx -y --package=vite-plus@1.8.0 vp check
+
       - name: Run frontend tests
         run: npx -y --package=vite-plus@1.8.0 vp test
 
