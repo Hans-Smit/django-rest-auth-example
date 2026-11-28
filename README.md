@@ -19,6 +19,9 @@ python manage.py runserver
 | POST   | `/api/register/`      | No            | Create an account               |
 | POST   | `/api/token/`         | No            | Get access + refresh JWT        |
 | POST   | `/api/token/refresh/` | No            | Refresh an access token         |
+| POST   | `/api/token/logout/`  | Yes           | Blacklist a refresh token (logout) |
+| POST   | `/api/password-reset/` | No           | Request a password reset email  |
+| POST   | `/api/password-reset/confirm/` | No    | Set a new password (uid + token) |
 | GET    | `/api/me/`            | Yes           | Current authenticated user      |
 | GET/POST     | `/api/notes/`   | Yes           | List / create your notes        |
 | GET/PUT/PATCH/DELETE | `/api/notes/<id>/` | Yes        | Retrieve / update / delete a note |
@@ -39,11 +42,30 @@ curl -X POST http://localhost:8000/api/token/ \
 # Call a protected endpoint
 curl http://localhost:8000/api/me/ \
   -H "Authorization: Bearer <access token>"
+
+# Logout (blacklist the refresh token so it cannot be reused)
+curl -X POST http://localhost:8000/api/token/logout/ \
+  -H "Authorization: Bearer <access token>" \
+  -H "Content-Type: application/json" \
+  -d '{"refresh": "<refresh token>"}'
+
+# Request a password reset email (dev: email is printed to the console)
+curl -X POST http://localhost:8000/api/password-reset/ \
+  -H "Content-Type: application/json" \
+  -d '{"email": "a@example.com"}'
+
+# Confirm the reset (uid + token come from the emailed link)
+curl -X POST http://localhost:8000/api/password-reset/confirm/ \
+  -H "Content-Type: application/json" \
+  -d '{"uid": "<uid>", "token": "<token>", "password": "new-pass-123", "password2": "new-pass-123"}'
 ```
 
 ## Notes
 
-- JWT defaults: access token 30 min, refresh token 7 days (see `SIMPLE_JWT` in `config/settings.py`).
-- All endpoints except registration and token issuance require `IsAuthenticated`.
+- JWT defaults: access token 30 min, refresh token 7 days, rotation and blacklisting enabled (see `SIMPLE_JWT` in `config/settings.py`).
+- All endpoints except registration, token issuance, and password reset require `IsAuthenticated`.
+- Logged-out refresh tokens are blacklisted and cannot be refreshed again.
+- Password reset emails are sent with Django's one-time token generator; the request response is identical whether or not the email exists.
+- Email uses the console backend in development — configure a real SMTP backend before deploying.
 - Notes are automatically scoped to their owner.
 - Set a real `SECRET_KEY` and `DEBUG = False` before deploying.
