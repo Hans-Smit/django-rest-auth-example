@@ -1,24 +1,26 @@
 import { useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import api from "../api";
+import type { Note } from "../types";
 
 export default function Notes() {
-  const [notes, setNotes] = useState([]);
+  const [notes, setNotes] = useState<Note[]>([]);
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
     api
-      .get("/notes/")
+      .get<Note[]>("/notes/")
       .then((res) => setNotes(res.data))
       .catch(() => setError("Could not load notes."));
   }, []);
 
-  async function addNote(e) {
+  async function addNote(e: FormEvent<HTMLFormElement>): Promise<void> {
     e.preventDefault();
     setError("");
     try {
-      const { data } = await api.post("/notes/", { title, body });
+      const { data } = await api.post<Note>("/notes/", { title, body });
       setNotes([data, ...notes]);
       setTitle("");
       setBody("");
@@ -27,7 +29,7 @@ export default function Notes() {
     }
   }
 
-  async function removeNote(id) {
+  async function removeNote(id: number): Promise<void> {
     setError("");
     try {
       await api.delete(`/notes/${id}/`);

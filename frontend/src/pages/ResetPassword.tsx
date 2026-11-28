@@ -1,6 +1,8 @@
 import { useState } from "react";
+import type { FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import api from "../api";
+import { isAxiosError } from "axios";
+import api, { firstErrorMessage } from "../api";
 
 export default function ResetPassword() {
   const [searchParams] = useSearchParams();
@@ -12,7 +14,7 @@ export default function ResetPassword() {
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
 
-  async function handleSubmit(e) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>): Promise<void> {
     e.preventDefault();
     setError("");
     setBusy(true);
@@ -25,9 +27,8 @@ export default function ResetPassword() {
       });
       setDone(true);
     } catch (err) {
-      const data = err.response?.data;
-      const first = data && Object.values(data)[0];
-      setError(Array.isArray(first) ? first[0] : "This reset link is invalid or expired.");
+      const data = isAxiosError(err) ? err.response?.data : undefined;
+      setError(firstErrorMessage(data, "This reset link is invalid or expired."));
     } finally {
       setBusy(false);
     }

@@ -1,24 +1,31 @@
 import { useState } from "react";
+import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../auth";
+import { isAxiosError } from "axios";
+import { useAuth } from "../useAuth";
+import type { RegisterPayload } from "../types";
+import { firstErrorMessage } from "../api";
+
+const EMPTY_FORM: RegisterPayload = {
+  username: "",
+  email: "",
+  password: "",
+  password2: "",
+};
 
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({
-    username: "",
-    email: "",
-    password: "",
-    password2: "",
-  });
+  const [form, setForm] = useState<RegisterPayload>(EMPTY_FORM);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  function update(field) {
-    return (e) => setForm({ ...form, [field]: e.target.value });
+  function update(field: keyof RegisterPayload) {
+    return (e: React.ChangeEvent<HTMLInputElement>) =>
+      setForm({ ...form, [field]: e.target.value });
   }
 
-  async function handleSubmit(e) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>): Promise<void> {
     e.preventDefault();
     setError("");
     setBusy(true);
@@ -26,9 +33,8 @@ export default function Register() {
       await register(form);
       navigate("/notes");
     } catch (err) {
-      const data = err.response?.data;
-      const first = data && Object.values(data)[0];
-      setError(Array.isArray(first) ? first[0] : "Registration failed. Check your details.");
+      const data = isAxiosError(err) ? err.response?.data : undefined;
+      setError(firstErrorMessage(data, "Registration failed. Check your details."));
     } finally {
       setBusy(false);
     }

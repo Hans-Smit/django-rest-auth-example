@@ -1,5 +1,8 @@
 import { beforeEach, describe, expect, it } from "vite-plus/test";
 import { clearTokens, getTokens, setTokens } from "./api";
+import type { Tokens } from "./types";
+
+const SAMPLE: Tokens = { access: "a", refresh: "r" };
 
 describe("token storage", () => {
   beforeEach(() => {
@@ -11,12 +14,12 @@ describe("token storage", () => {
   });
 
   it("stores and retrieves tokens", () => {
-    setTokens({ access: "a", refresh: "r" });
-    expect(getTokens()).toEqual({ access: "a", refresh: "r" });
+    setTokens(SAMPLE);
+    expect(getTokens()).toEqual(SAMPLE);
   });
 
   it("clears stored tokens", () => {
-    setTokens({ access: "a", refresh: "r" });
+    setTokens(SAMPLE);
     clearTokens();
     expect(getTokens()).toBeNull();
   });
