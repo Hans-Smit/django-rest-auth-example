@@ -18,7 +18,7 @@ No uv? Any pip workflow still works via `pyproject.toml` (e.g. `pip install -e .
 
 ## Frontend
 
-A React app lives in `frontend/`, built with the [Vite+](https://viteplus.dev/) unified toolchain (`vp dev`, `vp build`, `vp check`, `vp test`). It talks to the API through a dev proxy (`/api` → `http://127.0.0.1:8000`), so no CORS setup is needed in development.
+A TypeScript React app lives in `frontend/`, built with the [Vite+](https://viteplus.dev/) unified toolchain (`vp dev`, `vp build`, `vp check`, `vp test`). It talks to the API through a dev proxy (`/api` → `http://127.0.0.1:8000`), so no CORS setup is needed in development.
 
 ```bash
 cd frontend
