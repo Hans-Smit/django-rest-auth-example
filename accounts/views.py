@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.tokens import default_token_generator
 from django.core.mail import send_mail
@@ -54,8 +55,8 @@ class PasswordResetRequestView(APIView):
         if user:
             uid = urlsafe_base64_encode(force_bytes(user.pk))
             token = default_token_generator.make_token(user)
-            reset_link = request.build_absolute_uri(
-                f"/api/password-reset/confirm/?uid={uid}&token={token}"
+            reset_link = (
+                f"{settings.FRONTEND_URL}/reset-password?uid={uid}&token={token}"
             )
             send_mail(
                 subject="Password reset",
