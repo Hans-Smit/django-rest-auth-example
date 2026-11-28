@@ -18,12 +18,12 @@ No uv? Any pip workflow still works via `pyproject.toml` (e.g. `pip install -e .
 
 ## Frontend
 
-A React + Vite app lives in `frontend/` and talks to the API through a dev proxy (`/api` → `http://127.0.0.1:8000`), so no CORS setup is needed in development.
+A React app lives in `frontend/`, built with the [Vite+](https://viteplus.dev/) unified toolchain (`vp dev`, `vp build`, `vp check`, `vp test`). It talks to the API through a dev proxy (`/api` → `http://127.0.0.1:8000`), so no CORS setup is needed in development.
 
 ```bash
 cd frontend
 npm install
-npm run dev        # http://localhost:5173
+npm run dev        # http://localhost:5173  (script runs `vp dev`)
 ```
 
 Run the Django server in a second terminal (`uv run manage.py runserver`) and open http://localhost:5173.

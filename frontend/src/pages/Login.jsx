@@ -1,26 +1,26 @@
-import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { useAuth } from '../auth'
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../auth";
 
 export default function Login() {
-  const { login } = useAuth()
-  const navigate = useNavigate()
-  const [username, setUsername] = useState('')
-  const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
-  const [busy, setBusy] = useState(false)
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
 
   async function handleSubmit(e) {
-    e.preventDefault()
-    setError('')
-    setBusy(true)
+    e.preventDefault();
+    setError("");
+    setBusy(true);
     try {
-      await login(username, password)
-      navigate('/notes')
+      await login(username, password);
+      navigate("/notes");
     } catch {
-      setError('Invalid username or password.')
+      setError("Invalid username or password.");
     } finally {
-      setBusy(false)
+      setBusy(false);
     }
   }
 
@@ -42,12 +42,12 @@ export default function Login() {
           onChange={(e) => setPassword(e.target.value)}
           required
         />
-        <button disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
+        <button disabled={busy}>{busy ? "Logging in…" : "Log in"}</button>
       </form>
       <p className="muted">
-        No account? <Link to="/register">Register</Link> ·{' '}
+        No account? <Link to="/register">Register</Link> ·{" "}
         <Link to="/forgot-password">Forgot password?</Link>
       </p>
     </div>
-  )
+  );
 }

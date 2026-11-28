@@ -1,13 +1,13 @@
-import { Link, Outlet, useNavigate } from 'react-router-dom'
-import { useAuth } from './auth'
+import { Link, Outlet, useNavigate } from "react-router-dom";
+import { useAuth } from "./auth";
 
 export default function App() {
-  const { user, logout } = useAuth()
-  const navigate = useNavigate()
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   async function handleLogout() {
-    await logout()
-    navigate('/login')
+    await logout();
+    navigate("/login");
   }
 
   return (
@@ -32,5 +32,5 @@ export default function App() {
         <Outlet />
       </main>
     </div>
-  )
+  );
 }

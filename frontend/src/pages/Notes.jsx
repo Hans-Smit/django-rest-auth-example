@@ -1,39 +1,39 @@
-import { useEffect, useState } from 'react'
-import api from '../api'
+import { useEffect, useState } from "react";
+import api from "../api";
 
 export default function Notes() {
-  const [notes, setNotes] = useState([])
-  const [title, setTitle] = useState('')
-  const [body, setBody] = useState('')
-  const [error, setError] = useState('')
+  const [notes, setNotes] = useState([]);
+  const [title, setTitle] = useState("");
+  const [body, setBody] = useState("");
+  const [error, setError] = useState("");
 
   useEffect(() => {
     api
-      .get('/notes/')
+      .get("/notes/")
       .then((res) => setNotes(res.data))
-      .catch(() => setError('Could not load notes.'))
-  }, [])
+      .catch(() => setError("Could not load notes."));
+  }, []);
 
   async function addNote(e) {
-    e.preventDefault()
-    setError('')
+    e.preventDefault();
+    setError("");
     try {
-      const { data } = await api.post('/notes/', { title, body })
-      setNotes([data, ...notes])
-      setTitle('')
-      setBody('')
+      const { data } = await api.post("/notes/", { title, body });
+      setNotes([data, ...notes]);
+      setTitle("");
+      setBody("");
     } catch {
-      setError('Could not create the note.')
+      setError("Could not create the note.");
     }
   }
 
   async function removeNote(id) {
-    setError('')
+    setError("");
     try {
-      await api.delete(`/notes/${id}/`)
-      setNotes(notes.filter((n) => n.id !== id))
+      await api.delete(`/notes/${id}/`);
+      setNotes(notes.filter((n) => n.id !== id));
     } catch {
-      setError('Could not delete the note.')
+      setError("Could not delete the note.");
     }
   }
 
@@ -76,5 +76,5 @@ export default function Notes() {
         <p className="muted">No notes yet — create your first one above.</p>
       )}
     </div>
-  )
+  );
 }

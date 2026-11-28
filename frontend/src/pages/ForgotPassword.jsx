@@ -1,20 +1,20 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import api from '../api'
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import api from "../api";
 
 export default function ForgotPassword() {
-  const [email, setEmail] = useState('')
-  const [sent, setSent] = useState(false)
-  const [busy, setBusy] = useState(false)
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
 
   async function handleSubmit(e) {
-    e.preventDefault()
-    setBusy(true)
+    e.preventDefault();
+    setBusy(true);
     try {
-      await api.post('/password-reset/', { email })
+      await api.post("/password-reset/", { email });
     } finally {
-      setSent(true)
-      setBusy(false)
+      setSent(true);
+      setBusy(false);
     }
   }
 
@@ -41,12 +41,10 @@ export default function ForgotPassword() {
               onChange={(e) => setEmail(e.target.value)}
               required
             />
-            <button disabled={busy}>
-              {busy ? 'Sending…' : 'Send reset link'}
-            </button>
+            <button disabled={busy}>{busy ? "Sending…" : "Send reset link"}</button>
           </form>
         </>
       )}
     </div>
-  )
+  );
 }
