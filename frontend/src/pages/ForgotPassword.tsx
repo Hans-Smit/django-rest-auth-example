@@ -3,6 +3,10 @@ import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
 import api from "../api";
 
+/** Password reset request form; posts the email to /api/password-reset/.
+ *
+ * Always shows a success state afterwards, mirroring the enumeration-safe API.
+ */
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);

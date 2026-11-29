@@ -4,6 +4,11 @@ import { Link, useSearchParams } from "react-router-dom";
 import { isAxiosError } from "axios";
 import api, { firstErrorMessage } from "../api";
 
+/** New-password form for the link emailed by the reset flow.
+ *
+ * Reads ``uid`` and ``token`` from the query string and posts them with the
+ * chosen password to /api/password-reset/confirm/.
+ */
 export default function ResetPassword() {
   const [searchParams] = useSearchParams();
   const uid = searchParams.get("uid") ?? "";

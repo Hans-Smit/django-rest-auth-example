@@ -10,6 +10,7 @@ import Register from "./pages/Register";
 import ResetPassword from "./pages/ResetPassword";
 import "./index.css";
 
+/** Entry point: mounts the app with routing and the AuthProvider. */
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>

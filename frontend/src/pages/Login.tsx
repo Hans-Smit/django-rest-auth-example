@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../useAuth";
 
+/** Login form; obtains JWTs via the auth context and redirects to /notes. */
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
