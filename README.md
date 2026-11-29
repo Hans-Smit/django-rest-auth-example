@@ -2,6 +2,8 @@
 
 A minimal Django REST Framework API with JWT-based authentication, user registration, and a per-user `notes` resource, with a React (Vite) frontend. Managed with [uv](https://docs.astral.sh/uv/).
 
+Full API reference: **[docs/API.md](docs/API.md)**.
+
 ## Setup
 
 Requires [uv](https://docs.astral.sh/uv/):
@@ -48,6 +50,8 @@ Then open http://localhost:8080. The app proxies API calls, so no CORS setup is 
 Environment (set in `compose.yaml` or your shell): `SECRET_KEY` (required in production), `DEBUG` (disabled in compose), `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATABASE_PATH` (SQLite location; use a managed Postgres by changing `DATABASES` for real deployments).
 
 ## Endpoints
+
+See [docs/API.md](docs/API.md) for request/response details, error formats, and the auth flow.
 
 | Method | Path                  | Auth required | Description                     |
 |--------|-----------------------|---------------|---------------------------------|
