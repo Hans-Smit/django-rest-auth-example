@@ -1,0 +1,23 @@
+services:
+  api:
+    build: .
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production}
+      DEBUG: "false"
+      ALLOWED_HOSTS: localhost,127.0.0.1,api
+      CSRF_TRUSTED_ORIGINS: http://localhost:8080
+      DATABASE_PATH: /data/db.sqlite3
+    volumes:
+      - app-data:/data
+    expose:
+      - "8000"
+
+  web:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  app-data:

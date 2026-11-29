@@ -32,6 +32,21 @@ Features: register, login (JWT), logout with refresh-token blacklisting, and ful
 
 For production, `npm run build` outputs static files to `frontend/dist/`; serve them from any static host or Django and point the API base at the backend origin.
 
+## Docker
+
+Runs the whole stack with two containers:
+
+- **`api`** — Django under gunicorn, with uv-installed locked dependencies, whitenoise for static files, and SQLite persisted on a volume
+- **`web`** — nginx serving the built React app (SPA routing via `try_files`) and proxying `/api/`, `/admin/`, and `/static/` to the API
+
+```bash
+SECRET_KEY=$(python3 -c "import secrets; print(secrets.token_urlsafe(50))") docker compose up --build
+```
+
+Then open http://localhost:8080. The app proxies API calls, so no CORS setup is needed.
+
+Environment (set in `compose.yaml` or your shell): `SECRET_KEY` (required in production), `DEBUG` (disabled in compose), `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATABASE_PATH` (SQLite location; use a managed Postgres by changing `DATABASES` for real deployments).
+
 ## Endpoints
 
 | Method | Path                  | Auth required | Description                     |
