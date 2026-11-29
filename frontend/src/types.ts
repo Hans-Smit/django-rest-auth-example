@@ -1,3 +1,4 @@
+/** An authenticated user as returned by ``GET /api/me/`` and registration. */
 export interface AuthUser {
   id: number;
   username: string;
@@ -6,11 +7,13 @@ export interface AuthUser {
   last_name: string;
 }
 
+/** JWT pair issued by ``POST /api/token/`` and stored in localStorage. */
 export interface Tokens {
   access: string;
   refresh: string;
 }
 
+/** A note as serialized by the ``/api/notes/`` endpoints. */
 export interface Note {
   id: number;
   owner: string;
@@ -20,6 +23,7 @@ export interface Note {
   updated_at: string;
 }
 
+/** Fields required by ``POST /api/register/``; ``password2`` must match ``password``. */
 export interface RegisterPayload {
   username: string;
   email: string;

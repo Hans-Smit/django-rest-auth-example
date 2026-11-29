@@ -1,3 +1,4 @@
+"""URL routes for the accounts app (API endpoints under /api/)."""
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 

@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import api from "../api";
 import type { Note } from "../types";
 
+/** Notes page: lists the user's notes and supports creating and deleting them. */
 export default function Notes() {
   const [notes, setNotes] = useState<Note[]>([]);
   const [title, setTitle] = useState("");

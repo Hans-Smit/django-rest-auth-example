@@ -13,6 +13,11 @@ const EMPTY_FORM: RegisterPayload = {
   password2: "",
 };
 
+/** Registration form; creates the account, logs in, and redirects to /notes.
+ *
+ * Field-level errors returned by the API are shown via
+ * {@link firstErrorMessage}.
+ */
 export default function Register() {
   const { register } = useAuth();
   const navigate = useNavigate();
